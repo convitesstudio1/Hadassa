@@ -526,7 +526,7 @@ footer{margin-top:4px}
 .poster-location span{font-size:.95em}
 .poster-actions{
   position:absolute;
-  top:66.3%;
+  top:63.8%;
   left:12%;
   width:76%;
   display:grid;
@@ -568,7 +568,7 @@ footer{margin-top:4px}
   background:#fffaf6ed;
 }
 .poster-signature{
-  top:88.4%;
+  top:91.2%;
   font:italic 500 clamp(12px,3.4vw,16px)/1.2 "Cormorant Garamond",Georgia,serif;
   color:#b28c83;
 }
