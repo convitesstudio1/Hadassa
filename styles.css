@@ -433,7 +433,7 @@ button:not(:disabled):active,a.btn:active{
 .topbar{height:38px;min-height:38px;justify-content:flex-end}
 .admin-access{width:35px;height:35px;flex:0 0 35px}
 .page[data-page="home"]{
-  min-height:calc(100svh - 78px);
+  min-height:0;
   padding:0 0 8px;
   justify-content:flex-start;
 }
@@ -457,7 +457,7 @@ footer{margin-top:4px}
 /* Convite compacto: somente o background original como imagem.
    Textos e ações são HTML nítido, posicionados dentro da própria arte. */
 .invite-page{
-  min-height:calc(100svh - 78px);
+  min-height:0;
   padding:0 0 8px;
   justify-content:flex-start;
 }
