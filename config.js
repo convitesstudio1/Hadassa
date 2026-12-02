@@ -1,4 +1,5 @@
-// URL e chave anon/public do Supabase: necessárias para compartilhar os envios entre celulares.
-// Não coloque a chave service_role neste arquivo.
-export const SUPABASE_URL = "";
+// Configuração pública do Supabase para o convite Hadassa.
+// A chave anon/public precisa ser copiada do painel do Supabase.
+// Nunca use a chave service_role no navegador.
+export const SUPABASE_URL = "https://vxxjbkdxoyrehoofjfeu.supabase.co";
 export const SUPABASE_ANON_KEY = "";
