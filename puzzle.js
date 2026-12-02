@@ -15,6 +15,29 @@ export function bootPuzzle({ overlay, art, maskCanvas, effectsCanvas, transition
   let particleFrame = 0;
   let lastFrame = 0;
   let lastPoint = null;
+  let idleTimer, holdTimer, activePointer = null, lastCoverageCheck = 0;
+  let originalMask = null;
+  const probe = document.createElement('canvas');
+  probe.width = 64; probe.height = 70;
+  const probeContext = probe.getContext('2d', {willReadFrequently:true});
+  const hint = document.createElement('div');
+  hint.className = 'puzzle-hint'; hint.textContent = 'Toque na imagem';
+  hint.setAttribute('aria-live','polite'); art.append(hint);
+  function resetIdle() {
+    clearTimeout(idleTimer); hint.classList.remove('visible');
+    if (!completed) idleTimer = setTimeout(() => { if (!completed) hint.classList.add('visible'); },3000);
+  }
+  function readMask() {
+    probeContext.clearRect(0,0,64,70); probeContext.drawImage(maskCanvas,0,0,64,70);
+    return probeContext.getImageData(0,0,64,70).data;
+  }
+  function checkCoverage(force = false) {
+    if (!originalMask || completed || (!force && performance.now()-lastCoverageCheck < 180)) return;
+    lastCoverageCheck = performance.now();
+    const current = readMask(); let total = 0, remaining = 0;
+    for(let i=3;i<originalMask.length;i+=4){total += originalMask[i]; remaining += Math.min(originalMask[i],current[i]);}
+    if(total && 1-remaining/total >= .78) complete();
+  }
 
   function pointFromEvent(event) {
     const rect = maskCanvas.getBoundingClientRect();
@@ -58,6 +81,7 @@ export function bootPuzzle({ overlay, art, maskCanvas, effectsCanvas, transition
     effectsContext = effectsCanvas.getContext("2d");
     maskContext.globalCompositeOperation = "source-over";
     maskContext.drawImage(maskImage, 0, 0, rect.width, rect.height);
+    originalMask = readMask();
     erasePaths.forEach((path) => {
       const points = path.map((point) => ({ x: point.x * rect.width, y: point.y * rect.height }));
       if (!points.length) return;
@@ -129,7 +153,9 @@ export function bootPuzzle({ overlay, art, maskCanvas, effectsCanvas, transition
   function complete() {
     if (completed) return;
     completed = true;
+    clearTimeout(idleTimer); clearTimeout(holdTimer); hint.classList.remove('visible');
     dragging = false;
+    if (maskContext) maskContext.clearRect(0,0,maskCanvas.width,maskCanvas.height);
     art.classList.add("is-completing");
     maskCanvas.style.pointerEvents = "none";
     const rect = art.getBoundingClientRect();
@@ -150,12 +176,20 @@ export function bootPuzzle({ overlay, art, maskCanvas, effectsCanvas, transition
   maskImage.src = "./assets/puzzle/preto-e-branco.avif";
   window.addEventListener("resize", redraw);
 
+  // Touchstart is a trusted gesture on mobile, even before the finger moves.
+  maskCanvas.addEventListener('touchstart', () => { if (!completed) { startMusic(); resetIdle(); } }, {passive:true});
+  maskCanvas.addEventListener('touchend', () => { if (!completed) startMusic(); }, {passive:true});
+  resetIdle();
   maskCanvas.addEventListener("pointerdown", (event) => {
     if (completed) return;
     event.preventDefault();
-    startMusic();
-    if (!maskReady) return;
+    startMusic(); resetIdle();
+    if (!maskReady || dragging) return;
+    activePointer = event.pointerId;
+    touches += 1;
     dragging = true;
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(() => { if (dragging && dragDistance >= 20) complete(); }, 5000);
     dragStartedAt = performance.now();
     dragDistance = 0;
     lastPoint = pointFromEvent(event);
@@ -163,11 +197,14 @@ export function bootPuzzle({ overlay, art, maskCanvas, effectsCanvas, transition
     erasePaths.push(currentPath);
     eraseSegment(null, lastPoint);
     sparkle(lastPoint.x, lastPoint.y, 12);
+    checkCoverage(true);
+    if (touches >= 3) complete();
     try { maskCanvas.setPointerCapture(event.pointerId); } catch {}
   });
   maskCanvas.addEventListener("pointermove", (event) => {
-    if (!dragging || completed) return;
+    if (!dragging || completed || event.pointerId !== activePointer) return;
     event.preventDefault();
+    resetIdle();
     const point = pointFromEvent(event);
     const distance = Math.hypot(point.x - lastPoint.x, point.y - lastPoint.y);
     if (distance < 2) return;
@@ -176,18 +213,18 @@ export function bootPuzzle({ overlay, art, maskCanvas, effectsCanvas, transition
     currentPath.push({ x: point.x / art.clientWidth, y: point.y / art.clientHeight });
     sparkle(point.x, point.y, distance > 18 ? 6 : 3);
     lastPoint = point;
-    if (performance.now() - dragStartedAt >= 5000 && dragDistance >= 100) complete();
+    checkCoverage();
+    if (performance.now() - dragStartedAt >= 5000 && dragDistance >= 20) complete();
   });
-  const endStroke = () => {
-    if (!dragging) return;
-    dragging = false;
-    currentPath = null;
-    lastPoint = null;
-    touches += 1;
-    if (touches >= 3) complete();
+  const endStroke = (event) => {
+    if (!dragging || event.pointerId !== activePointer) return;
+    clearTimeout(holdTimer); dragging = false; activePointer = null;
+    currentPath = null; lastPoint = null;
+    resetIdle(); checkCoverage(true);
   };
   maskCanvas.addEventListener("pointerup", endStroke);
   maskCanvas.addEventListener("pointercancel", endStroke);
+  maskCanvas.addEventListener("lostpointercapture", endStroke);
 
   transitionOverlay?.classList.remove("with-carriage");
   transitionOverlay?.classList.add("is-active");
