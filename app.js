@@ -25,6 +25,56 @@ magicTransition.setAttribute("aria-hidden", "true");
 magicTransition.innerHTML = Array.from({length:14},(_,i)=>`<span class="magic-spark spark-${i+1}">${i%4===0?"♡":"✦"}</span>`).join("");
 document.body.append(magicTransition);
 
+const introScreen = document.getElementById("intro-screen");
+const introVideo = document.getElementById("intro-video");
+const introPlayButton = document.getElementById("intro-play");
+const introSoundButton = document.getElementById("intro-sound");
+const introSkipButton = document.getElementById("intro-skip");
+let introRunning = Boolean(introScreen && introVideo);
+
+function finishIntro() {
+  if (!introRunning) return;
+  introRunning = false;
+  introScreen.classList.add("is-ending");
+  magicTransition.classList.remove("active");
+  void magicTransition.offsetWidth;
+  magicTransition.classList.add("active");
+  const home = pages.find(page => page.dataset.page === "home");
+  window.setTimeout(() => {
+    introScreen.hidden = true;
+    introScreen.classList.remove("is-ending","intro-revealing","needs-tap");
+    if (home) showPage(home);
+  }, 350);
+  window.setTimeout(() => magicTransition.classList.remove("active"), 1120);
+}
+
+function startIntroVideo() {
+  if (!introRunning) return;
+  introVideo.play().then(() => {
+    if (introPlayButton) introPlayButton.hidden = true;
+  }).catch(() => {
+    introScreen.classList.add("needs-tap");
+    if (introPlayButton) introPlayButton.hidden = false;
+  });
+}
+
+if (introRunning) {
+  introVideo.addEventListener("ended", finishIntro, {once:true});
+  introVideo.addEventListener("error", () => {
+    const loading = document.getElementById("intro-loading");
+    if (loading) loading.textContent = "Não foi possível carregar o vídeo. Toque em pular para continuar.";
+    if (introSkipButton) introSkipButton.hidden = false;
+  }, {once:true});
+  introPlayButton?.addEventListener("click", startIntroVideo);
+  introSkipButton?.addEventListener("click", finishIntro);
+  introSoundButton?.addEventListener("click", () => {
+    introVideo.muted = !introVideo.muted;
+    introSoundButton.textContent = introVideo.muted ? "♫ Ativar som" : "♫ Som ligado";
+    if (introVideo.paused) startIntroVideo();
+  });
+  window.setTimeout(startIntroVideo, 720);
+}
+
 let navigationBusy = false;
 let lastResumeAt = 0;
 
@@ -75,7 +125,7 @@ function go(name) {
 // Ao abrir, reabrir ou voltar do segundo plano, a página reapresenta a animação.
 // O efeito também funciona quando o navegador restaura a página sem recarregá-la.
 function replayAfterResume() {
-  if (document.visibilityState === "hidden" || navigationBusy) return;
+  if (document.visibilityState === "hidden" || navigationBusy || introRunning) return;
   const now = Date.now();
   if (now - lastResumeAt < 1200) return;
   lastResumeAt = now;
@@ -85,7 +135,12 @@ function replayAfterResume() {
 
 window.addEventListener("pageshow",replayAfterResume);
 document.addEventListener("visibilitychange",() => {
-  if (document.visibilityState === "visible") replayAfterResume();
+  if (document.visibilityState !== "visible") return;
+  if (introRunning) {
+    if (introVideo.paused) startIntroVideo();
+    return;
+  }
+  replayAfterResume();
 });
 document.addEventListener("click", e => {
   const button = e.target.closest("[data-go]");
