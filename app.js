@@ -17,12 +17,56 @@ function replayArtwork(target) {
     scene.classList.add("is-playing");
   });
 }
-function go(name) {
-  const target = pages.find(p => p.dataset.page === name);
-  if (!target) return;
-  pages.forEach(p => { p.hidden = p !== target; p.classList.toggle("active", p === target); });
+
+const magicTransition = document.createElement("div");
+magicTransition.className = "magic-transition";
+magicTransition.setAttribute("aria-hidden", "true");
+magicTransition.innerHTML = Array.from({length:14},(_,i)=>`<span class="magic-spark spark-${i+1}">${i%4===0?"♡":"✦"}</span>`).join("");
+document.body.append(magicTransition);
+let navigationBusy = false;
+
+function showPage(name, target) {
+  pages.forEach(page => {
+    page.hidden = page !== target;
+    page.classList.toggle("active", page === target);
+    page.classList.remove("is-leaving","is-entering");
+  });
+  target.classList.add("is-entering");
   replayArtwork(target);
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0, behavior: "auto" });
+  window.setTimeout(() => target.classList.remove("is-entering"), 850);
+}
+
+function go(name, instant = false) {
+  const target = pages.find(page => page.dataset.page === name);
+  if (!target || (!target.hidden && !instant)) return;
+  if (navigationBusy && !instant) return;
+
+  const current = pages.find(page => !page.hidden);
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (instant || reduceMotion || !current) {
+    navigationBusy = false;
+    magicTransition.classList.remove("active");
+    if (current) current.classList.remove("is-leaving");
+    showPage(name,target);
+    return;
+  }
+
+  navigationBusy = true;
+  current?.classList.add("is-leaving");
+  magicTransition.classList.remove("active");
+  void magicTransition.offsetWidth;
+  magicTransition.classList.add("active");
+
+  window.setTimeout(() => {
+    showPage(name,target);
+  }, 330);
+
+  window.setTimeout(() => {
+    magicTransition.classList.remove("active");
+    current?.classList.remove("is-leaving");
+    navigationBusy = false;
+  }, 920);
 }
 document.addEventListener("click", e => {
   const button = e.target.closest("[data-go]");
@@ -131,7 +175,7 @@ document.getElementById("admin-form")?.addEventListener("submit",async e => {
     adminOpen=true; sessionStorage.setItem(SESSION_KEY,"yes"); form.reset(); go("admin");
     confirmations=[]; render(); await loadConfirmations();
   } catch(error) {
-    console.error(error); adminOpen=false; sessionStorage.removeItem(SESSION_KEY); go("login");
+    console.error(error); adminOpen=false; sessionStorage.removeItem(SESSION_KEY); go("login", true);
     feedback("admin-feedback","Não foi possível carregar as confirmações. Verifique o banco.");
   } finally { busy(button,false); }
 });
