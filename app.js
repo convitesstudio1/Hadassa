@@ -15,3 +15,19 @@ async function load(){const c=await db();const {data,error}=await c.from("confir
 document.getElementById("admin-form").addEventListener("submit",async e=>{e.preventDefault();const f=e.currentTarget,d=new FormData(f),btn=document.getElementById("admin-submit");busy(btn,true,"Verificando...");feedback("admin-feedback","");try{const c=await db();const {data,error}=await c.auth.signInWithPassword({email:String(d.get("username")).trim(),password:String(d.get("password"))});if(error)throw error;if(!await allowed(c)){await c.auth.signOut();throw new Error("Esta conta não está autorizada a visualizar a lista.")}adminUser=data.user;f.reset();go("admin");await load()}catch(err){feedback("admin-feedback",err.message==="Esta conta não está autorizada a visualizar a lista."?err.message:"Usuário ou senha incorretos. Confira também se o Supabase foi configurado.")}finally{busy(btn,false)}});
 document.getElementById("admin-logout").addEventListener("click",async()=>{if(client){if(channel)await client.removeChannel(channel);await client.auth.signOut()}channel=null;adminUser=null;confirmations=[];go("invite")});
 (async()=>{if(!configured)return;try{const c=await db();const {data}=await c.auth.getSession();if(data.session&&await allowed(c)){adminUser=data.session.user;go("admin");await load()}}catch(e){console.warn(e)}})();
+// Carrega a arte WebP a partir das partes de texto armazenadas no próprio repositório.
+// Assim o GitHub Pages pode servir o convite sem servidor local ou etapa de build.
+(async function loadInvitationArtwork(){
+  try {
+    const files=["01.txt","02.txt","03.txt","04.txt","05.txt","06.txt"];
+    const parts=await Promise.all(files.map(async file=>{
+      const response=await fetch("./assets/convite-parts/"+file);
+      if(!response.ok) throw new Error("Não foi possível carregar a arte do convite.");
+      return (await response.text()).trim();
+    }));
+    const imageUrl="data:image/webp;base64,"+parts.join("");
+    document.querySelectorAll("[data-invite-art]").forEach(image=>{image.src=imageUrl;});
+  } catch(error) {
+    console.error("Erro ao carregar a ilustração do convite.",error);
+  }
+})();
