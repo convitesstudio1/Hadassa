@@ -14,7 +14,7 @@
 <body>
 <div class="sparkles" aria-hidden="true"><i>✦</i><i>♡</i><i>✧</i><i>✦</i></div>
 <div class="shell">
-<header class="topbar"><span class="brand">um dia encantado <b>✧</b></span><button class="admin-access" id="admin-open" aria-label="Área do anfitrião" title="Área do anfitrião"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7.5 8c.5-3.6 3.3-5.5 7.5-5.5s7 1.9 7.5 5.5"/></svg></button></header>
+<header class="topbar"><button class="admin-access" id="admin-open" aria-label="Área do anfitrião" title="Área do anfitrião"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7.5 8c.5-3.6 3.3-5.5 7.5-5.5s7 1.9 7.5 5.5"/></svg></button></header>
 <main>
 <section class="page active" data-page="home">
 <p class="eyebrow">✧ VOCÊ ESTÁ CONVIDADO ✧</p>
@@ -33,25 +33,23 @@
 <button class="btn primary breathe" data-go="invite">Abrir meu convite <span>✧</span></button>
 <p class="hint">Toque para descobrir todos os detalhes</p>
 </section>
-<section class="page" data-page="invite" hidden>
-<div class="heading"><small>COM MUITO CARINHO</small><h1>Você faz parte<br>desse dia especial</h1><div class="flourish">✧ ───── ♡ ───── ✧</div></div>
-<div class="invite-image"><div class="artwork-scene is-playing detail-art" role="img" aria-label="Convite de aniversário de Hadassa Sophia, 3 de janeiro de 2027 às 16h, Las Vegas Eventos, Coroado">
-<img class="layer background-layer" src="./assets/convite-parts/background.png" alt="">
-<img class="layer text-layer" src="./assets/convite-parts/textos.png" alt="">
-<img class="layer crown-layer" src="./assets/convite-parts/coroa.png" alt="">
-<img class="layer castle-layer" src="./assets/convite-parts/castelo.png" alt="">
-<img class="layer carriage-layer" src="./assets/convite-parts/carrinho.png" alt="">
-<img class="layer banner-layer" src="./assets/convite-parts/barra%20inferior.png" alt="">
-<div class="flower-crop flower-left"><img src="./assets/convite-parts/flores.png" alt=""></div>
-<div class="flower-crop flower-right"><img src="./assets/convite-parts/flores.png" alt=""></div>
-<img class="layer bow-layer" src="./assets/convite-parts/la%C3%A7o.png" alt="">
-</div></div>
-<p class="message">Prepare o coração para uma celebração cheia de encanto. Sua presença vai deixar esse momento ainda mais especial!</p>
-<div class="actions">
-<button class="btn primary" data-go="rsvp">♡ &nbsp; Confirmar presença <span>→</span></button>
-<a class="btn soft" href="https://www.google.com/maps/search/Las%20Vegas%20Eventos%20Coroado%20S%C3%A3o%20Lu%C3%ADs%20Maranh%C3%A3o%20/@-2.5526,-44.2696,17z?hl=pt-BR" target="_blank" rel="noopener noreferrer">⌖ &nbsp; Ver localização <span>↗</span></a>
-<button class="btn outline" data-go="gifts">♧ &nbsp; Sugestão de presentes <span>→</span></button>
-</div><p class="signature">Com carinho, Hadassa Sophia ♡</p>
+<section class="page invite-page" data-page="invite" hidden>
+<div class="invite-poster">
+<img class="poster-background" src="./assets/convite-parts/background.png" alt="" decoding="async">
+<div class="poster-content">
+<p class="poster-kicker">O reino encantado está em festa!</p>
+<p class="poster-subtitle">A princesa mais linda do reino<br>completa 2 aninhos...</p>
+<h1 class="poster-name">Hadassa Sophia</h1>
+<p class="poster-date">03 DE JANEIRO DE 2027<br><span>ÀS 16H</span></p>
+<p class="poster-location">Las Vegas Eventos<br><span>Coroado</span></p>
+<div class="poster-actions">
+<button class="poster-button poster-primary" data-go="rsvp">♡ &nbsp; Confirmar presença <span>→</span></button>
+<a class="poster-button poster-soft" href="https://www.google.com/maps/search/Las%20Vegas%20Eventos%20Coroado%20S%C3%A3o%20Lu%C3%ADs%20Maranh%C3%A3o%20/@-2.5526,-44.2696,17z?hl=pt-BR" target="_blank" rel="noopener noreferrer">⌖ &nbsp; Ver localização <span>↗</span></a>
+<button class="poster-button poster-outline" data-go="gifts">♧ &nbsp; Sugestão de presentes <span>→</span></button>
+</div>
+<p class="poster-signature">Com carinho, Hadassa Sophia ♡</p>
+</div>
+</div>
 </section>
 <section class="page" data-page="rsvp" hidden>
 <button class="back" data-go="invite">← &nbsp; Voltar ao convite</button>
