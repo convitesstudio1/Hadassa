@@ -23,9 +23,20 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Reconstruir arte do convite
         run: |
-          mkdir -p assets
-          base64 --decode assets/convite.webp.b64 > assets/convite.webp
-          rm assets/convite.webp.b64
+          python - <<'PY'
+          import base64, pathlib, re
+          source = pathlib.Path("assets/convite.webp.b64").read_text().strip()
+          source = re.sub(r"[^A-Za-z0-9+/=]", "", source).rstrip("=")
+          source += "=" * (-len(source) % 4)
+          data = base64.b64decode(source)
+          if data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+              raise SystemExit("A arte do convite não é um WebP válido.")
+          declared = int.from_bytes(data[4:8], "little") + 8
+          if len(data) < declared:
+              raise SystemExit("A arte do convite está incompleta.")
+          pathlib.Path("assets/convite.webp").write_bytes(data[:declared])
+          pathlib.Path("assets/convite.webp.b64").unlink()
+          PY
       - name: Preparar site
         uses: actions/upload-pages-artifact@v3
         with:
