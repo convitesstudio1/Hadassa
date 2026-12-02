@@ -426,3 +426,212 @@ button:not(:disabled):active,a.btn:active{
 .artwork-scene.is-playing .bow-layer{
   will-change:opacity,transform,filter;
 }
+
+
+/* Cabeçalho compacto: mantém apenas o acesso da anfitriã */
+.shell{padding-top:max(env(safe-area-inset-top),4px)}
+.topbar{height:38px;min-height:38px;justify-content:flex-end}
+.admin-access{width:35px;height:35px;flex:0 0 35px}
+.page[data-page="home"]{
+  min-height:calc(100svh - 78px);
+  padding:0 0 8px;
+  justify-content:flex-start;
+}
+.page[data-page="home"] .eyebrow{margin:0 0 8px;font-size:9px}
+.page[data-page="home"] .cover{
+  width:min(100%,300px);
+  border-radius:17px;
+  box-shadow:0 8px 20px #9d5c6a1c;
+}
+.page[data-page="home"] .caption{margin:8px auto 7px;font-size:17px;max-width:285px}
+.page[data-page="home"] .hint{margin:5px 0 0;font-size:9px}
+.page[data-page="home"] .breathe{min-height:46px}
+footer{margin-top:4px}
+@media(max-height:740px){
+  .page[data-page="home"] .cover{width:min(100%,270px)}
+  .page[data-page="home"] .caption{font-size:16px;margin:6px auto}
+  .page[data-page="home"] .eyebrow{margin-bottom:5px}
+  .page[data-page="home"] .hint{display:none}
+}
+
+/* Convite compacto: somente o background original como imagem.
+   Textos e ações são HTML nítido, posicionados dentro da própria arte. */
+.invite-page{
+  min-height:calc(100svh - 78px);
+  padding:0 0 8px;
+  justify-content:flex-start;
+}
+.invite-poster{
+  position:relative;
+  isolation:isolate;
+  width:min(100%,390px);
+  aspect-ratio:1086 / 1448;
+  margin:0 auto;
+  overflow:hidden;
+  border-radius:17px;
+  box-shadow:0 9px 23px #9d5c6a1c;
+}
+.poster-background{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:fill;
+  pointer-events:none;
+  user-select:none;
+}
+.poster-content{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  text-align:center;
+  color:#956e70;
+}
+.poster-kicker,.poster-subtitle,.poster-name,.poster-date,.poster-location,.poster-signature{
+  position:absolute;
+  left:8%;
+  width:84%;
+  margin:0;
+}
+.poster-kicker{
+  top:21.2%;
+  font:italic 600 clamp(12px,3.3vw,15px)/1.2 "Cormorant Garamond",Georgia,serif;
+  color:#a76f75;
+}
+.poster-subtitle{
+  top:27.4%;
+  font:500 clamp(11px,3vw,14px)/1.35 "Cormorant Garamond",Georgia,serif;
+  color:#957c6a;
+}
+.poster-name{
+  top:35.1%;
+  font:italic 600 clamp(34px,9.5vw,47px)/1.05 "Cormorant Garamond",Georgia,serif;
+  color:#b96f70;
+  letter-spacing:-.035em;
+  white-space:nowrap;
+}
+.poster-date{
+  top:47.7%;
+  font:600 clamp(13px,3.5vw,16px)/1.28 "Cormorant Garamond",Georgia,serif;
+  color:#a06d70;
+  letter-spacing:.035em;
+}
+.poster-date span{font-size:.96em}
+.poster-location{
+  top:56.4%;
+  font:500 clamp(11px,3vw,14px)/1.3 "Cormorant Garamond",Georgia,serif;
+  color:#957c6a;
+}
+.poster-location span{font-size:.95em}
+.poster-actions{
+  position:absolute;
+  top:66.3%;
+  left:12%;
+  width:76%;
+  display:grid;
+  gap:clamp(5px,1.8vw,8px);
+}
+.poster-button{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  width:100%;
+  min-height:clamp(30px,8.5vw,38px);
+  padding:5px 10px;
+  border:1px solid #d9b77e;
+  border-radius:999px;
+  text-decoration:none;
+  font:800 clamp(9px,2.55vw,12px)/1.1 Nunito,Arial,sans-serif;
+  letter-spacing:.005em;
+  cursor:pointer;
+  overflow:hidden;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.poster-button span{margin-left:auto;font-size:15px;line-height:1}
+.poster-button:active{transform:scale(.97)}
+.poster-primary{
+  color:white;
+  background:linear-gradient(120deg,#efabb8,#d97e92);
+  box-shadow:0 3px 9px #d2768c35,inset 0 1px #ffffff88;
+}
+.poster-soft{
+  color:#a66c71;
+  background:linear-gradient(135deg,#fffefa,#fff0ef);
+  border-color:#efd3d0;
+}
+.poster-outline{
+  color:#a36f69;
+  background:#fffaf6ed;
+}
+.poster-signature{
+  top:88.4%;
+  font:italic 500 clamp(12px,3.4vw,16px)/1.2 "Cormorant Garamond",Georgia,serif;
+  color:#b28c83;
+}
+.invite-poster.is-playing .poster-kicker{animation:poster-rise .55s ease-out .08s both}
+.invite-poster.is-playing .poster-subtitle{animation:poster-rise .6s ease-out .22s both}
+.invite-poster.is-playing .poster-name{animation:poster-name-in .8s cubic-bezier(.2,.8,.2,1) .34s both}
+.invite-poster.is-playing .poster-date{animation:poster-rise .6s ease-out .52s both}
+.invite-poster.is-playing .poster-location{animation:poster-rise .6s ease-out .64s both}
+.invite-poster.is-playing .poster-actions{animation:poster-rise .65s ease-out .78s both}
+.invite-poster.is-playing .poster-signature{animation:poster-rise .6s ease-out .96s both}
+@keyframes poster-rise{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes poster-name-in{
+  0%{opacity:0;transform:scale(.92);letter-spacing:.02em}
+  75%{opacity:1;transform:scale(1.025)}
+  100%{opacity:1;transform:scale(1);letter-spacing:-.035em}
+}
+
+/* Desempenho: animações de entrada mantidas; filtros e blur contínuos removidos. */
+.artwork-scene.is-playing .crown-layer{
+  animation:hadassa-drop .9s cubic-bezier(.18,.82,.24,1) .18s both!important;
+}
+.artwork-scene.is-playing .castle-layer{
+  animation:hadassa-enter-left .95s cubic-bezier(.18,.82,.24,1) .82s both!important;
+}
+.artwork-scene.is-playing .carriage-layer{
+  animation:hadassa-enter-right .95s cubic-bezier(.18,.82,.24,1) 1.02s both!important;
+}
+.artwork-scene.is-playing .flower-left{
+  animation:hadassa-flower-left .95s cubic-bezier(.18,.82,.24,1) 1.42s both!important;
+}
+.artwork-scene.is-playing .flower-right{
+  animation:hadassa-flower-right .95s cubic-bezier(.18,.82,.24,1) 1.58s both!important;
+}
+.artwork-scene.is-playing .banner-layer{
+  animation:hadassa-rise .9s cubic-bezier(.18,.82,.24,1) 1.28s both!important;
+}
+.artwork-scene.is-playing .bow-layer{
+  animation:hadassa-bow .9s cubic-bezier(.18,.82,.24,1) 1.82s both!important;
+}
+.artwork-scene.is-playing .text-layer{
+  animation:hadassa-text-reveal 1.05s cubic-bezier(.2,.75,.25,1) .48s both!important;
+}
+.artwork-scene .layer,.artwork-scene .flower-crop{will-change:auto}
+.magic-transition{
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.page.is-leaving{
+  animation:page-magic-out .28s ease-in both!important;
+}
+.page.is-entering{
+  animation:page-magic-in .68s ease-out both!important;
+}
+@keyframes page-magic-out{
+  from{opacity:1;transform:translateY(0)}
+  to{opacity:0;transform:translateY(-5px)}
+}
+@keyframes page-magic-in{
+  from{opacity:0;transform:translateY(7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.magic-transition{background:radial-gradient(ellipse at center,#fffef9 0%,#fff9f4ed 20%,#f9dce1df 54%,#fff2edeb 100%)}
+.magic-spark{text-shadow:0 0 5px #fff,0 0 10px #f2c6d0}
