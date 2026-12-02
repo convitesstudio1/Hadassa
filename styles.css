@@ -30,10 +30,10 @@
 .artwork-scene .text-layer{z-index:1}
 .artwork-scene .crown-layer{
   z-index:2;
-  left:34.8%;
-  top:0;
-  width:30.4%;
-  height:17.1%;
+  left:35.3%;
+  top:-0.3%;
+  width:29.4%;
+  height:16.5%;
 }
 .artwork-scene .castle-layer{
   z-index:3;
@@ -44,17 +44,17 @@
 }
 .artwork-scene .carriage-layer{
   z-index:3;
-  left:62.6%;
-  top:56.6%;
-  width:41.4%;
-  height:31.1%;
+  left:65%;
+  top:57.2%;
+  width:38.1%;
+  height:28.6%;
 }
 .artwork-scene .banner-layer{
   z-index:4;
-  left:0;
-  top:82.7%;
-  width:100%;
-  height:25%;
+  left:-1.9%;
+  top:78.5%;
+  width:104%;
+  height:26%;
 }
 .artwork-scene .flower-crop{
   position:absolute;
@@ -64,10 +64,10 @@
   pointer-events:none;
 }
 .artwork-scene .flower-left{
-  clip-path:inset(71.5% 64% 9% 0);
+  clip-path:inset(72.9% 70.2% 9.7% 0);
 }
 .artwork-scene .flower-right{
-  clip-path:inset(76% 0 9.8% 74%);
+  clip-path:inset(80.3% 0 7.6% 77.4%);
 }
 .artwork-scene .flower-crop img{
   position:absolute;
@@ -79,20 +79,20 @@
 }
 .artwork-scene .flower-left img{
   width:65%;
-  left:-1.7%;
-  top:47.6%;
+  left:-5.7%;
+  top:49%;
 }
 .artwork-scene .flower-right img{
-  width:72%;
-  left:31%;
-  top:42.3%;
+  width:63%;
+  left:39.7%;
+  top:50.8%;
 }
 .artwork-scene .bow-layer{
   z-index:6;
-  left:32.2%;
-  top:78.8%;
-  width:36%;
-  height:20.2%;
+  left:34.3%;
+  top:80.7%;
+  width:31.3%;
+  height:17.6%;
 }
 .artwork-scene.is-playing .background-layer{
   animation:hadassa-fade .65s ease-out .05s both;
@@ -141,8 +141,8 @@
   to{opacity:1;transform:none}
 }
 @keyframes hadassa-flower{
-  from{opacity:0;transform:translateY(12px) scale(.98)}
-  to{opacity:1;transform:none}
+  from{opacity:0}
+  to{opacity:1}
 }
 @keyframes hadassa-bow{
   0%{opacity:0;transform:scale(.88) translateY(10px)}
