@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="./assets/convite-completopronto.webp">
   <link rel="preload" as="video" href="./assets/inicio.mp4" type="video/mp4">
+  <link rel="preload" as="audio" href="./assets/musica-abertura.mp3" type="audio/mpeg">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -22,13 +23,17 @@
   </div>
 
   
+  <audio id="opening-music" autoplay loop preload="auto" aria-label="Música de abertura do convite">
+    <source src="./assets/musica-abertura.mp3" type="audio/mpeg">
+  </audio>
+
   <div class="opening-video is-active" id="opening-video" aria-label="Abertura em vídeo do convite">
     <div class="opening-video__glow"></div>
     <video class="opening-video__player" id="opening-player" playsinline muted preload="auto" autoplay>
       <source src="./assets/inicio.mp4" type="video/mp4">
     </video>
     <div class="opening-video__controls">
-      <button class="opening-video__button" id="opening-sound" type="button">Ativar som</button>
+      <button class="opening-video__button" id="opening-sound" type="button">♫ Ativar música</button>
       <button class="opening-video__button" id="opening-skip" type="button">Pular</button>
     </div>
   </div>
