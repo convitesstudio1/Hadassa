@@ -36,6 +36,12 @@ function showPage(target) {
   });
   target.classList.add("is-entering");
   replayArtwork(target);
+  const poster = target.querySelector(".invite-poster");
+  if (poster) {
+    poster.classList.remove("is-playing");
+    void poster.offsetWidth;
+    poster.classList.add("is-playing");
+  }
   window.scrollTo({top:0,behavior:"auto"});
   window.setTimeout(() => target.classList.remove("is-entering"),950);
 }
