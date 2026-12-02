@@ -641,3 +641,19 @@ img { display: block; max-width: 100%; }
 @keyframes carriage-sweep { 0% { transform: translateX(0) scale(.95); } 100% { transform: translateX(148vw) scale(1); } }
 @keyframes sparkle-tail { 0%,100% { opacity: 0; transform: scale(.55); } 50% { opacity: 1; transform: scale(1.25); } }
 
+
+@media (max-width: 380px) {
+  .page-invite { padding: 64px 17px 22px; }
+  .poster-kicker { top: 16.5%; font-size: 10px; }
+  .poster-subtitle { top: 22.5%; font-size: 10px; }
+  .poster-name { top: 30.5%; font-size: clamp(29px,9.4vw,34px); }
+  .poster-date { top: 41.8%; font-size: 12px; }
+  .poster-location { top: 49.7%; font-size: 10px; }
+  .poster-message { top: 56.5%; left: 10%; width: 80%; font-size: 9px; line-height: 1.15; }
+  .poster-actions { top: 66%; gap: 4px; }
+  .poster-button { min-height: 26px; padding: 4px 8px; font-size: 9px; }
+  .poster-signature { top: 91.5%; font-size: 11px; }
+}
+@media (max-height: 700px) {
+  .invite-poster { width: min(100%, 370px, calc(75svh - 60px)); }
+}
