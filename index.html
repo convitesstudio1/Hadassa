@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff4f3">
+<meta name="description" content="Convite encantado para o aniversário de Hadassa Sophia.">
+<title>Hadassa Sophia — Convite Encantado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="sparkles" aria-hidden="true"><i>✦</i><i>♡</i><i>✧</i><i>✦</i></div>
+<div class="shell">
+<header class="topbar"><span class="brand">um dia encantado <b>✧</b></span><button class="admin-access" id="admin-open" aria-label="Área do anfitrião" title="Área do anfitrião"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7.5 8c.5-3.6 3.3-5.5 7.5-5.5s7 1.9 7.5 5.5"/></svg></button></header>
+<main>
+<section class="page active" data-page="home">
+<p class="eyebrow">✧ VOCÊ ESTÁ CONVIDADO ✧</p>
+<div class="cover"><img src="./assets/convite.webp" alt="Convite de aniversário de Hadassa Sophia, dia 03 de janeiro de 2027 às 16h, no Las Vegas Eventos, Coroado"></div>
+<p class="caption">Uma tarde mágica, cheia de carinho e alegria, espera por você.</p>
+<button class="btn primary breathe" data-go="invite">Abrir meu convite <span>✧</span></button>
+<p class="hint">Toque para descobrir todos os detalhes</p>
+</section>
+<section class="page" data-page="invite" hidden>
+<div class="heading"><small>COM MUITO CARINHO</small><h1>Você faz parte<br>desse dia especial</h1><div class="flourish">✧ ───── ♡ ───── ✧</div></div>
+<div class="invite-image"><img src="./assets/convite.webp" alt="Convite completo de Hadassa Sophia"></div>
+<p class="message">Prepare o coração para uma celebração cheia de encanto. Sua presença vai deixar esse momento ainda mais especial!</p>
+<div class="actions">
+<button class="btn primary" data-go="rsvp">♡ &nbsp; Confirmar presença <span>→</span></button>
+<a class="btn soft" href="https://www.google.com/maps/search/Las%20Vegas%20Eventos%20Coroado%20S%C3%A3o%20Lu%C3%ADs%20Maranh%C3%A3o%20/@-2.5526,-44.2696,17z?hl=pt-BR" target="_blank" rel="noopener noreferrer">⌖ &nbsp; Ver localização <span>↗</span></a>
+<button class="btn outline" data-go="gifts">♧ &nbsp; Sugestão de presentes <span>→</span></button>
+</div><p class="signature">Com carinho, Hadassa Sophia ♡</p>
+</section>
+<section class="page" data-page="rsvp" hidden>
+<button class="back" data-go="invite">← &nbsp; Voltar ao convite</button>
+<div class="decor">🎀</div><div class="card">
+<small>VAI SER UMA ALEGRIA!</small><h1>Confirme sua presença</h1>
+<p>Estamos preparando tudo com muito carinho. Conte para nós quem estará presente.</p>
+<form id="rsvp-form"><label for="guest-names">Nome(s):</label><input id="guest-names" name="names" maxlength="200" autocomplete="name" placeholder="Digite seu nome ou os nomes" required>
+<div class="fixed">✓ <span>Confirmo minha presença</span> <b>✧</b></div>
+<input class="trap" name="website" tabindex="-1" autocomplete="off">
+<p class="note">Sua confirmação será registrada para a organização da festa.</p>
+<button class="btn primary full" id="rsvp-submit" type="submit">Enviar confirmação <span>✧</span></button><p class="feedback" id="rsvp-feedback" role="status"></p></form>
+</div>
+</section>
+<section class="page" data-page="thanks" hidden><div class="thanks"><div class="decor">🎀</div><small>CONFIRMAÇÃO RECEBIDA</small><h1>Que alegria!</h1><p>Sua presença foi confirmada e registrada com carinho. Mal podemos esperar para viver esse momento com você!</p><div class="seal">♡</div><button class="btn primary full" data-go="invite">Voltar ao convite <span>→</span></button></div></section>
+<section class="page" data-page="gifts" hidden><button class="back" data-go="invite">← &nbsp; Voltar ao convite</button><div class="decor">👑</div><div class="card gifts"><small>UM CARINHO PARA A PRINCESA</small><h1>Sugestões de presentes</h1><p>Se desejar presentear a Hadassa, estas são algumas sugestões:</p>
+<ul><li><span>♡</span><div><b>Tamanho de roupa</b><small>3 anos</small></div><strong>03</strong></li><li><span>✧</span><div><b>Sapato</b><small>Número 21</small></div><strong>21</strong></li><li><span>♧</span><div><b>Brinquedos</b><small>Educativos</small></div><strong>♡</strong></li></ul>
+<p class="gift-thanks">O mais importante é ter você com a gente!</p><button class="btn primary full" data-go="invite">Voltar ao convite <span>→</span></button></div></section>
+<section class="page" data-page="login" hidden><button class="back" data-go="invite">← &nbsp; Voltar ao convite</button><div class="card login"><div class="avatar"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7.5 8c.5-3.6 3.3-5.5 7.5-5.5s7 1.9 7.5 5.5"/></svg></div><small>ÁREA RESTRITA</small><h1>Acesso do anfitrião</h1><p>Entre com o usuário e a senha autorizados para visualizar as confirmações.</p>
+<form id="admin-form"><label for="admin-user">Usuário</label><input id="admin-user" type="email" name="username" autocomplete="username" placeholder="E-mail cadastrado" required><label for="admin-password">Senha</label><input id="admin-password" type="password" name="password" autocomplete="current-password" placeholder="Sua senha" required><button class="btn primary full" id="admin-submit">Entrar <span>→</span></button><p class="feedback" id="admin-feedback" role="status"></p></form><p class="privacy">A lista é privada e só pode ser acessada por uma conta autorizada.</p></div></section>
+<section class="page" data-page="admin" hidden><div class="admin-head"><div><small>PAINEL PRIVADO</small><h1>Presenças confirmadas</h1></div><button class="logout" id="admin-logout">Sair ↗</button></div><div class="stats"><strong id="confirmation-count">0</strong><span>confirmações</span><i id="live-status">Conectando...</i></div><p class="note">Cada envio aparece aqui automaticamente. Os registros são permanentes e não podem ser apagados por este painel.</p><div id="guest-list" class="guest-list"><p class="empty">Carregando confirmações...</p></div><button class="btn soft full" data-go="invite">Voltar ao convite</button></section>
+</main><footer>FEITO COM <b>♡</b> PARA UM DIA ESPECIAL</footer>
+</div><script type="module" src="./app.js"></script>
+</body></html>
