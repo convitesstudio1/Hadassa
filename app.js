@@ -1,4 +1,5 @@
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
+import { bootPuzzle } from "./puzzle.js";
 
 const ADMIN_USERNAME = "EstherHadassa";
 const ADMIN_PASSWORD = "12345678";
@@ -25,7 +26,8 @@ const artworkMap = {
   carrinho: "./assets/carrinho.webp",
   castelo: "./assets/animated/castelo.gif",
   coroa: "./assets/coroa.webp",
-  flores: "./assets/flores.webp",
+  "flores-esquerda": "./assets/flores-esquerda.webp",
+  "flores-direita": "./assets/flores-direita.webp",
   laco: "./assets/animated/laco.gif",
   textos: "./assets/textos.webp"
 };
@@ -86,12 +88,12 @@ function playTransition(callback, { withCarriage = false } = {}) {
   transitionOverlay.classList.add("is-active");
 
   // A página atual começa a desaparecer antes da cortina mágica revelar a próxima.
-  window.setTimeout(callback, 360);
+  window.setTimeout(callback, withCarriage ? 620 : 520);
   window.setTimeout(() => {
     transitionOverlay.classList.remove("is-active", "with-carriage");
     currentPage?.classList.remove("is-leaving");
     transitionBusy = false;
-  }, withCarriage ? 1350 : 1100);
+  }, withCarriage ? 2900 : 1700);
 }
 
 function navigate(name, options = {}) {
@@ -220,39 +222,30 @@ function startOpeningMusic() {
   }
 }
 
+function revealOpeningVideo() {
+  if (!introOverlay || !introVideo) { finishOpeningIntro(); return; }
+  introOverlay.hidden = false;
+  introOverlay.classList.remove("is-leaving", "needs-interaction");
+  introOverlay.classList.add("is-active");
+  introVideo.currentTime = 0;
+  const playback = introVideo.play();
+  if (playback && typeof playback.catch === "function") playback.catch(() => introOverlay.classList.add("needs-interaction"));
+}
+
 function bootOpeningVideo() {
   if (!introVideo) return;
-  const tryPlay = () => introVideo.play().catch(() => {
-    introOverlay?.classList.add("needs-interaction");
-  });
   introVideo.addEventListener("ended", finishOpeningIntro, { once: true });
   introSkip?.addEventListener("click", finishOpeningIntro);
-
-  // Tenta iniciar a trilha assim que o site carrega. Alguns navegadores só liberam
-  // áudio após um gesto real do visitante; nesse caso, o primeiro toque inicia a música.
-  startOpeningMusic();
-  const unlockMediaFromRealGesture = () => {
-    startOpeningMusic();
-    if (introVideo.paused) {
-      introOverlay?.classList.remove("needs-interaction");
-      tryPlay();
-    }
-  };
-  document.addEventListener("pointerdown", unlockMediaFromRealGesture, { once: true, capture: true });
-  document.addEventListener("keydown", unlockMediaFromRealGesture, { once: true, capture: true });
-
-  introSound?.addEventListener("click", () => {
-    startOpeningMusic();
-  });
+  introSound?.addEventListener("click", startOpeningMusic);
   introOverlay?.addEventListener("click", (event) => {
     if (event.target.closest(".opening-video__button")) return;
-    if (introOverlay.classList.contains("needs-interaction")) {
+    if (introVideo.paused) {
       introOverlay.classList.remove("needs-interaction");
-      tryPlay();
+      const playback = introVideo.play();
+      if (playback && typeof playback.catch === "function") playback.catch(() => introOverlay.classList.add("needs-interaction"));
     }
     if (openingMusic?.paused) startOpeningMusic();
   });
-  tryPlay();
 }
 
 // Navegação entre páginas.
@@ -313,3 +306,13 @@ document.getElementById("admin-logout")?.addEventListener("click", async () => {
 applyArtworkSources();
 showPage("home");
 bootOpeningVideo();
+bootPuzzle({
+  overlay: document.getElementById("puzzle-intro"),
+  art: document.getElementById("puzzle-art"),
+  maskCanvas: document.getElementById("puzzle-mask"),
+  effectsCanvas: document.getElementById("puzzle-effects"),
+  transitionOverlay,
+  startMusic: startOpeningMusic,
+  playTransition,
+  revealVideo: revealOpeningVideo
+});

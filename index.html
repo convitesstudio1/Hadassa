@@ -10,6 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="./assets/convite-completopronto.webp">
+  <link rel="preload" as="image" href="./assets/puzzle/colorida.avif">
+  <link rel="preload" as="image" href="./assets/puzzle/preto-e-branco.avif">
   <link rel="preload" as="video" href="./assets/inicio.mp4" type="video/mp4">
   <link rel="preload" as="audio" href="./assets/musica-abertura.mp3" type="audio/mpeg">
   <link rel="stylesheet" href="./styles.css">
@@ -23,13 +25,21 @@
   </div>
 
   
-  <audio id="opening-music" autoplay loop preload="auto" aria-label="Música de abertura do convite">
+  <div class="puzzle-intro is-active" id="puzzle-intro" aria-label="Revele a imagem da Hadassa">
+    <div class="puzzle-art" id="puzzle-art">
+      <img class="puzzle-color" id="puzzle-color" src="./assets/puzzle/colorida.avif" alt="" draggable="false">
+      <canvas class="puzzle-mask" id="puzzle-mask" aria-label="Arraste o dedo para revelar a imagem colorida"></canvas>
+      <canvas class="puzzle-effects" id="puzzle-effects" aria-hidden="true"></canvas>
+    </div>
+  </div>
+
+  <audio id="opening-music" loop preload="auto" aria-label="Música de abertura do convite">
     <source src="./assets/musica-abertura.mp3" type="audio/mpeg">
   </audio>
 
-  <div class="opening-video is-active" id="opening-video" aria-label="Abertura em vídeo do convite">
+  <div class="opening-video" id="opening-video" aria-label="Abertura em vídeo do convite" hidden>
     <div class="opening-video__glow"></div>
-    <video class="opening-video__player" id="opening-player" playsinline muted preload="auto" autoplay>
+    <video class="opening-video__player" id="opening-player" playsinline muted preload="auto">
       <source src="./assets/inicio.mp4" type="video/mp4">
     </video>
     <div class="opening-video__controls">
@@ -70,7 +80,8 @@
               <img class="art-layer layer-text" data-layer="textos" alt="" aria-hidden="true">
               <img class="art-layer layer-castle" data-layer="castelo" alt="" aria-hidden="true">
               <img class="art-layer layer-carriage" data-layer="carrinho" alt="" aria-hidden="true">
-              <img class="art-layer layer-flowers" data-layer="flores" alt="" aria-hidden="true">
+              <img class="art-layer layer-flowers-left" data-layer="flores-esquerda" alt="" aria-hidden="true">
+              <img class="art-layer layer-flowers-right" data-layer="flores-direita" alt="" aria-hidden="true">
               <img class="art-layer layer-crown" data-layer="coroa" alt="" aria-hidden="true">
               <img class="art-layer layer-bow" data-layer="laco" alt="" aria-hidden="true">
             </div>
