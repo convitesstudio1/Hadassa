@@ -22,11 +22,10 @@ let introFinished = false;
 const artworkMap = {
   background: "./assets/background.webp",
   "barra-inferior": "./assets/barra-inferior.webp",
-  carrinho: "./assets/animated/carroca.gif",
+  carrinho: "./assets/carrinho.webp",
   castelo: "./assets/animated/castelo.gif",
   coroa: "./assets/coroa.webp",
-  "flores-esquerda": "./assets/flores-esquerda.webp",
-  "flores-direita": "./assets/flores-direita.webp",
+  flores: "./assets/flores.webp",
   laco: "./assets/animated/laco.gif",
   textos: "./assets/textos.webp"
 };
@@ -42,9 +41,18 @@ function applyArtworkSources() {
 
 function replayLayers(page) {
   if (!page) return;
-  page.classList.remove("play-layers");
+  page.classList.remove("play-layers", "is-entering");
   void page.offsetWidth;
-  page.classList.add("play-layers");
+  page.classList.add("play-layers", "is-entering");
+
+  const poster = page.querySelector(".invite-poster");
+  if (poster) {
+    poster.classList.remove("is-playing");
+    void poster.offsetWidth;
+    poster.classList.add("is-playing");
+  }
+
+  window.setTimeout(() => page.classList.remove("is-entering"), 950);
 }
 
 function showPage(name) {
@@ -66,16 +74,24 @@ function playTransition(callback, { withCarriage = false } = {}) {
     callback();
     return;
   }
+
   transitionBusy = true;
+  const currentPage = pages.find((page) => page.classList.contains("is-active"));
+  currentPage?.classList.remove("is-entering");
+  currentPage?.classList.add("is-leaving");
+
   transitionOverlay.classList.remove("is-active", "with-carriage");
   void transitionOverlay.offsetWidth;
   if (withCarriage) transitionOverlay.classList.add("with-carriage");
   transitionOverlay.classList.add("is-active");
-  window.setTimeout(callback, withCarriage ? 520 : 460);
+
+  // A página atual começa a desaparecer antes da cortina mágica revelar a próxima.
+  window.setTimeout(callback, 360);
   window.setTimeout(() => {
     transitionOverlay.classList.remove("is-active", "with-carriage");
+    currentPage?.classList.remove("is-leaving");
     transitionBusy = false;
-  }, withCarriage ? 1280 : 980);
+  }, withCarriage ? 1350 : 1100);
 }
 
 function navigate(name, options = {}) {
