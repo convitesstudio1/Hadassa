@@ -10,10 +10,18 @@ let adminOpen = sessionStorage.getItem(SESSION_KEY) === "yes";
 let confirmations = [];
 const configured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 
+function replayArtwork(target) {
+  target.querySelectorAll(".artwork-scene").forEach(scene => {
+    scene.classList.remove("is-playing");
+    void scene.offsetWidth;
+    scene.classList.add("is-playing");
+  });
+}
 function go(name) {
   const target = pages.find(p => p.dataset.page === name);
   if (!target) return;
   pages.forEach(p => { p.hidden = p !== target; p.classList.toggle("active", p === target); });
+  replayArtwork(target);
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 document.addEventListener("click", e => {
@@ -138,16 +146,4 @@ if(adminOpen && configured) {
   loadConfirmations().catch(error=>{console.error(error);setLive("Falha ao conectar");});
 }
 
-// Mantém a arte atual enquanto os assets individuais são integrados.
-(async function loadInvitationArtwork(){
-  try {
-    const files=["01.txt","02.txt","03.txt","04.txt","05.txt","06.txt"];
-    const parts=await Promise.all(files.map(async file=>{
-      const response=await fetch("./assets/convite-parts/"+file);
-      if(!response.ok) throw new Error("Não foi possível carregar a arte.");
-      return (await response.text()).trim();
-    }));
-    const src="data:image/webp;base64,"+parts.join("");
-    document.querySelectorAll("[data-invite-art]").forEach(img=>img.src=src);
-  } catch(error) { console.error("Erro ao carregar a arte do convite.",error); }
-})();
+// A arte agora é composta diretamente pelos PNGs originais no HTML.
