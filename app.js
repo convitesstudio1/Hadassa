@@ -30,8 +30,8 @@ function feedback(id, message, success = false) {
 }
 function busy(button, state, label) {
   if (!button) return;
-  if (state) { button.dataset.oldText = button.textContent; button.disabled = true; button.textContent = label; }
-  else { button.disabled = false; if (button.dataset.oldText) button.textContent = button.dataset.oldText; delete button.dataset.oldText; }
+  if (state) { button.dataset.oldHTML = button.innerHTML; button.disabled = true; button.textContent = label; }
+  else { button.disabled = false; if (button.dataset.oldHTML) button.innerHTML = button.dataset.oldHTML; delete button.dataset.oldHTML; }
 }
 async function db() {
   if (!configured) throw new Error("O armazenamento compartilhado ainda não foi conectado.");
