@@ -93,7 +93,7 @@ function playTransition(callback, { withCarriage = false } = {}) {
     transitionOverlay.classList.remove("is-active", "with-carriage");
     currentPage?.classList.remove("is-leaving");
     transitionBusy = false;
-  }, withCarriage ? 2900 : 1700);
+  }, withCarriage ? 3350 : 1700);
 }
 
 function navigate(name, options = {}) {
