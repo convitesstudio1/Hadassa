@@ -226,14 +226,7 @@ function bootOpeningVideo() {
   document.addEventListener("keydown", unlockMediaFromRealGesture, { once: true, capture: true });
 
   introSound?.addEventListener("click", () => {
-    if (!openingMusic) return;
-    if (openingMusic.paused) {
-      startOpeningMusic();
-    } else {
-      openingMusic.pause();
-      introSound.classList.remove("music-playing");
-      introSound.textContent = "♫ Ativar música";
-    }
+    startOpeningMusic();
   });
   introOverlay?.addEventListener("click", (event) => {
     if (event.target.closest(".opening-video__button")) return;
