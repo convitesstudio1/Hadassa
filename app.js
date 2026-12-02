@@ -10,6 +10,7 @@ const introOverlay = document.getElementById("opening-video");
 const introVideo = document.getElementById("opening-player");
 const introSkip = document.getElementById("opening-skip");
 const introSound = document.getElementById("opening-sound");
+const openingMusic = document.getElementById("opening-music");
 const transitionOverlay = document.getElementById("magic-transition");
 let supabaseClient = null;
 let realtimeChannel = null;
@@ -187,6 +188,22 @@ function finishOpeningIntro() {
   }, { withCarriage: false });
 }
 
+function startOpeningMusic() {
+  if (!openingMusic) return;
+  openingMusic.volume = 0.72;
+  const playback = openingMusic.play();
+  if (playback && typeof playback.then === "function") {
+    playback.then(() => {
+      introSound?.classList.add("music-playing");
+      if (introSound) introSound.textContent = "♫ Música ligada";
+      introOverlay?.classList.remove("music-needs-touch");
+    }).catch(() => {
+      introOverlay?.classList.add("music-needs-touch");
+      if (introSound) introSound.textContent = "♫ Ativar música";
+    });
+  }
+}
+
 function bootOpeningVideo() {
   if (!introVideo) return;
   const tryPlay = () => introVideo.play().catch(() => {
@@ -194,12 +211,28 @@ function bootOpeningVideo() {
   });
   introVideo.addEventListener("ended", finishOpeningIntro, { once: true });
   introSkip?.addEventListener("click", finishOpeningIntro);
-  introSound?.addEventListener("click", () => {
-    introVideo.muted = !introVideo.muted;
-    introSound.textContent = introVideo.muted ? "Ativar som" : "Som ligado";
-    if (introOverlay?.classList.contains("needs-interaction")) {
-      introOverlay.classList.remove("needs-interaction");
+
+  // Tenta iniciar a trilha assim que o site carrega. Alguns navegadores só liberam
+  // áudio após um gesto real do visitante; nesse caso, o primeiro toque inicia a música.
+  startOpeningMusic();
+  const unlockMediaFromRealGesture = () => {
+    startOpeningMusic();
+    if (introVideo.paused) {
+      introOverlay?.classList.remove("needs-interaction");
       tryPlay();
+    }
+  };
+  document.addEventListener("pointerdown", unlockMediaFromRealGesture, { once: true, capture: true });
+  document.addEventListener("keydown", unlockMediaFromRealGesture, { once: true, capture: true });
+
+  introSound?.addEventListener("click", () => {
+    if (!openingMusic) return;
+    if (openingMusic.paused) {
+      startOpeningMusic();
+    } else {
+      openingMusic.pause();
+      introSound.classList.remove("music-playing");
+      introSound.textContent = "♫ Ativar música";
     }
   });
   introOverlay?.addEventListener("click", (event) => {
@@ -208,6 +241,7 @@ function bootOpeningVideo() {
       introOverlay.classList.remove("needs-interaction");
       tryPlay();
     }
+    if (openingMusic?.paused) startOpeningMusic();
   });
   tryPlay();
 }
