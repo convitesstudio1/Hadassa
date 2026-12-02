@@ -15,10 +15,6 @@ function go(name) {
   if (!target) return;
   pages.forEach(p => { p.hidden = p !== target; p.classList.toggle("active", p === target); });
   window.scrollTo({ top: 0, behavior: "smooth" });
-  if (name === "invite") {
-    const scene = document.getElementById("invite-scene");
-    if (scene) { scene.classList.remove("playing"); void scene.offsetWidth; scene.classList.add("playing"); }
-  }
 }
 document.addEventListener("click", e => {
   const button = e.target.closest("[data-go]");
@@ -142,83 +138,16 @@ if(adminOpen && configured) {
   loadConfirmations().catch(error=>{console.error(error);setLive("Falha ao conectar");});
 }
 
-// Reconstrói a arte em camadas a partir da imagem final e do fundo original.
-// O convite completo é usado somente como fonte de pixels: ele nunca é exibido achatado.
-(async function buildLayeredArtwork(){
-  const names=["01.txt","02.txt","03.txt","04.txt","05.txt","06.txt"];
+// Mantém a arte atual enquanto os assets individuais são integrados.
+(async function loadInvitationArtwork(){
   try {
-    const chunks=await Promise.all(names.map(async name=>{
-      const response=await fetch("./assets/convite-parts/"+name);
-      if(!response.ok) throw new Error("Falha ao carregar a referência visual.");
+    const files=["01.txt","02.txt","03.txt","04.txt","05.txt","06.txt"];
+    const parts=await Promise.all(files.map(async file=>{
+      const response=await fetch("./assets/convite-parts/"+file);
+      if(!response.ok) throw new Error("Não foi possível carregar a arte.");
       return (await response.text()).trim();
     }));
-    const composite=new Image();
-    composite.src="data:image/webp;base64,"+chunks.join("");
-    await composite.decode();
-
-    const background=new Image();
-    background.src="./assets/layers/background.webp";
-    await background.decode();
-
-    const width=400,height=533;
-    const sourceCanvas=document.createElement("canvas");
-    sourceCanvas.width=width; sourceCanvas.height=height;
-    const sourceContext=sourceCanvas.getContext("2d",{willReadFrequently:true});
-    sourceContext.drawImage(composite,0,0,width,height);
-    const source=sourceContext.getImageData(0,0,width,height);
-
-    const backgroundCanvas=document.createElement("canvas");
-    backgroundCanvas.width=width; backgroundCanvas.height=height;
-    const backgroundContext=backgroundCanvas.getContext("2d",{willReadFrequently:true});
-    backgroundContext.drawImage(background,0,0,width,height);
-    const base=backgroundContext.getImageData(0,0,width,height);
-
-    // Cada região vira uma camada independente; as regiões posteriores ficam por cima.
-    const regions=[
-      {name:"crown",box:[130,0,270,85]},
-      {name:"text",box:[70,80,330,345]},
-      {name:"castle",box:[0,225,145,405]},
-      {name:"carriage",box:[255,280,400,420]},
-      {name:"banner",box:[0,440,400,525]},
-      {name:"flowers-left",box:[0,380,150,490]},
-      {name:"flowers-right",box:[250,390,400,490]},
-      {name:"bow",box:[135,420,265,533]}
-    ];
-    const owner=new Int8Array(width*height);
-    owner.fill(-1);
-    regions.forEach((region,index)=>{
-      const [x1,y1,x2,y2]=region.box;
-      for(let y=y1;y<y2;y++) for(let x=x1;x<x2;x++) owner[y*width+x]=index;
-    });
-
-    const outputs=regions.map(()=>new ImageData(width,height));
-    const src=source.data, bg=base.data;
-    for(let pixel=0;pixel<width*height;pixel++){
-      const i=pixel*4, regionIndex=owner[pixel];
-      if(regionIndex<0) continue;
-      const diff=Math.max(Math.abs(src[i]-bg[i]),Math.abs(src[i+1]-bg[i+1]),Math.abs(src[i+2]-bg[i+2]));
-      if(diff<45) continue;
-      const out=outputs[regionIndex].data;
-      out[i]=src[i]; out[i+1]=src[i+1]; out[i+2]=src[i+2];
-      out[i+3]=Math.min(255,Math.max(0,(diff-30)*12));
-    }
-
-    regions.forEach((region,index)=>{
-      const canvas=document.createElement("canvas");
-      canvas.width=width; canvas.height=height;
-      canvas.getContext("2d").putImageData(outputs[index],0,0);
-      document.querySelectorAll('[data-layer="'+region.name+'"]').forEach(img=>{
-        img.src=canvas.toDataURL("image/png");
-      });
-    });
-    document.querySelectorAll(".invite-scene").forEach(scene=>{
-      scene.classList.remove("playing");
-      void scene.offsetWidth;
-      scene.classList.add("playing");
-    });
-  } catch(error) {
-    console.error("Não foi possível separar as camadas do convite:",error);
-    const status=document.getElementById("artwork-status");
-    if(status) status.textContent="Não foi possível carregar a arte do convite. Atualize a página.";
-  }
+    const src="data:image/webp;base64,"+parts.join("");
+    document.querySelectorAll("[data-invite-art]").forEach(img=>img.src=src);
+  } catch(error) { console.error("Erro ao carregar a arte do convite.",error); }
 })();
