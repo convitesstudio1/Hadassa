@@ -186,7 +186,7 @@ document.getElementById("admin-logout")?.addEventListener("click",async()=>{
 
 // Mantém a sessão visual no mesmo navegador e recarrega a lista centralizada.
 if(adminOpen && configured) {
-  go("admin");
+  go("admin", true);
   loadConfirmations().catch(error=>{console.error(error);setLive("Falha ao conectar");});
 }
 
