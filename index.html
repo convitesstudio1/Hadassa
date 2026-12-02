@@ -1,90 +1,212 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fff4f3">
-<meta name="description" content="Convite encantado para o aniversário de Hadassa Sophia.">
-<title>Hadassa Sophia — Convite Encantado</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff4f3">
+  <meta name="description" content="Convite especial para a festa de Hadassa Sophia.">
+  <title>Hadassa Sophia — Um convite encantado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="./assets/convite-completopronto.webp">
+  <link rel="preload" as="video" href="./assets/inicio.mp4" type="video/mp4">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-<div class="intro-screen intro-revealing" id="intro-screen" role="dialog" aria-modal="true" aria-label="Abertura do convite">
-  <div class="intro-halo" aria-hidden="true"></div>
-  <div class="intro-video-wrap">
-    <video id="intro-video" autoplay muted playsinline webkit-playsinline preload="auto">
+  <div class="ambient" aria-hidden="true">
+    <span class="sparkle sparkle-one">✦</span>
+    <span class="sparkle sparkle-two">✧</span>
+    <span class="sparkle sparkle-three">♡</span>
+    <span class="sparkle sparkle-four">✦</span>
+  </div>
+
+  
+  <div class="opening-video is-active" id="opening-video" aria-label="Abertura em vídeo do convite">
+    <div class="opening-video__glow"></div>
+    <video class="opening-video__player" id="opening-player" playsinline muted preload="auto" autoplay>
       <source src="./assets/inicio.mp4" type="video/mp4">
     </video>
-    <div class="intro-video-controls">
-      <button type="button" id="intro-play" hidden>▶ Reproduzir vídeo</button>
-      <button type="button" id="intro-sound">♫ Ativar som</button>
-      <button type="button" id="intro-skip">Pular ✧</button>
+    <div class="opening-video__controls">
+      <button class="opening-video__button" id="opening-sound" type="button">Ativar som</button>
+      <button class="opening-video__button" id="opening-skip" type="button">Pular</button>
     </div>
   </div>
-  <p class="intro-loading" id="intro-loading">Um reino de encanto espera por você ✧</p>
-</div>
 
-<div class="sparkles" aria-hidden="true"><i>✦</i><i>♡</i><i>✧</i><i>✦</i></div>
-<div class="shell">
-<header class="topbar"><button class="admin-access" id="admin-open" aria-label="Área do anfitrião" title="Área do anfitrião"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7.5 8c.5-3.6 3.3-5.5 7.5-5.5s7 1.9 7.5 5.5"/></svg></button></header>
-<main>
-<section class="page active" data-page="home">
-<p class="eyebrow">✧ VOCÊ ESTÁ CONVIDADO ✧</p>
-<div class="cover"><div class="artwork-scene is-playing cover-art" role="img" aria-label="Convite de aniversário de Hadassa Sophia, 3 de janeiro de 2027 às 16h, Las Vegas Eventos, Coroado">
-<img class="layer background-layer" src="./assets/convite-parts/background.png" alt="" decoding="async" fetchpriority="high">
-<img class="layer text-layer" src="./assets/convite-parts/textos.png" alt="" decoding="async">
-<img class="layer crown-layer" src="./assets/convite-parts/coroa.png" alt="" decoding="async" loading="lazy">
-<img class="layer castle-layer" src="./assets/convite-parts/castelo.png" alt="" decoding="async" loading="lazy">
-<img class="layer carriage-layer" src="./assets/convite-parts/carrinho.png" alt="" decoding="async" loading="lazy">
-<img class="layer banner-layer" src="./assets/convite-parts/barra%20inferior.png" alt="" decoding="async" loading="lazy">
-<div class="flower-crop flower-left"><img src="./assets/convite-parts/flores.png" alt="" decoding="async" loading="lazy"></div>
-<div class="flower-crop flower-right"><img src="./assets/convite-parts/flores.png" alt="" decoding="async" loading="lazy"></div>
-<img class="layer bow-layer" src="./assets/convite-parts/la%C3%A7o.png" alt="" decoding="async" loading="lazy">
-</div></div>
-<p class="caption">Uma tarde mágica, cheia de carinho e alegria, espera por você.</p>
-<button class="btn primary breathe" data-go="invite">Abrir meu convite <span>✧</span></button>
-<p class="hint">Toque para descobrir todos os detalhes</p>
-</section>
-<section class="page invite-page" data-page="invite" hidden>
-<div class="invite-poster">
-<img class="poster-background" src="./assets/convite-parts/background.png" alt="" loading="lazy" decoding="async" fetchpriority="low">
-<div class="poster-content">
-<p class="poster-kicker">O reino encantado está em festa!</p>
-<p class="poster-subtitle">A princesa mais linda do reino<br>completa 2 aninhos...</p>
-<h1 class="poster-name">Hadassa Sophia</h1>
-<p class="poster-date">03 DE JANEIRO DE 2027<br><span>ÀS 16H</span></p>
-<p class="poster-location">Las Vegas Eventos<br><span>Coroado</span></p>
-<div class="poster-actions">
-<button class="poster-button poster-primary" data-go="rsvp">♡ &nbsp; Confirmar presença <span>→</span></button>
-<a class="poster-button poster-soft" href="https://www.google.com/maps/search/Las%20Vegas%20Eventos%20Coroado%20S%C3%A3o%20Lu%C3%ADs%20Maranh%C3%A3o%20/@-2.5526,-44.2696,17z?hl=pt-BR" target="_blank" rel="noopener noreferrer">⌖ &nbsp; Ver localização <span>↗</span></a>
-<button class="poster-button poster-outline" data-go="gifts">♧ &nbsp; Sugestão de presentes <span>→</span></button>
-</div>
-<p class="poster-signature">Com carinho, Hadassa Sophia ♡</p>
-</div>
-</div>
-</section>
-<section class="page" data-page="rsvp" hidden>
-<button class="back" data-go="invite">← &nbsp; Voltar ao convite</button>
-<div class="decor">🎀</div><div class="card">
-<small>VAI SER UMA ALEGRIA!</small><h1>Confirme sua presença</h1>
-<p>Estamos preparando tudo com muito carinho. Conte para nós quem estará presente.</p>
-<form id="rsvp-form"><label for="guest-names">Nome(s):</label><input id="guest-names" name="names" maxlength="200" autocomplete="name" placeholder="Digite seu nome ou os nomes" required>
-<div class="fixed">✓ <span>Confirmo minha presença</span> <b>✧</b></div>
-<input class="trap" name="website" tabindex="-1" autocomplete="off">
-<p class="note">Sua confirmação será registrada para a organização da festa.</p>
-<button class="btn primary full" id="rsvp-submit" type="submit">Enviar confirmação <span>✧</span></button><p class="feedback" id="rsvp-feedback" role="status"></p></form>
-</div>
-</section>
-<section class="page" data-page="thanks" hidden><div class="thanks"><div class="decor">🎀</div><small>CONFIRMAÇÃO RECEBIDA</small><h1>Que alegria!</h1><p>Sua presença foi confirmada e registrada com carinho. Mal podemos esperar para viver esse momento com você!</p><div class="seal">♡</div><button class="btn primary full" data-go="invite">Voltar ao convite <span>→</span></button></div></section>
-<section class="page" data-page="gifts" hidden><button class="back" data-go="invite">← &nbsp; Voltar ao convite</button><div class="decor">👑</div><div class="card gifts"><small>UM CARINHO PARA A PRINCESA</small><h1>Sugestões de presentes</h1><p>Se desejar presentear a Hadassa, estas são algumas sugestões:</p>
-<ul><li><span>♡</span><div><b>Tamanho de roupa</b><small>3 anos</small></div><strong>03</strong></li><li><span>✧</span><div><b>Sapato</b><small>Número 21</small></div><strong>21</strong></li><li><span>♧</span><div><b>Brinquedos</b><small>Educativos</small></div><strong>♡</strong></li></ul>
-<p class="gift-thanks">O mais importante é ter você com a gente!</p><button class="btn primary full" data-go="invite">Voltar ao convite <span>→</span></button></div></section>
-<section class="page" data-page="login" hidden><button class="back" data-go="invite">← &nbsp; Voltar ao convite</button><div class="card login"><div class="avatar"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7.5 8c.5-3.6 3.3-5.5 7.5-5.5s7 1.9 7.5 5.5"/></svg></div><small>ÁREA RESTRITA</small><h1>Acesso do anfitrião</h1><p>Entre com o usuário e a senha autorizados para visualizar as confirmações.</p>
-<form id="admin-form"><label for="admin-user">Usuário</label><input id="admin-user" type="text" name="username" autocomplete="username" placeholder="EstherHadassa" required><label for="admin-password">Senha</label><input id="admin-password" type="password" name="password" autocomplete="current-password" placeholder="Sua senha" required><button class="btn primary full" id="admin-submit">Entrar <span>→</span></button><p class="feedback" id="admin-feedback" role="status"></p></form><p class="privacy">Acesso simplificado para a anfitriã.</p></div></section>
-<section class="page" data-page="admin" hidden><div class="admin-head"><div><small>PAINEL PRIVADO</small><h1>Presenças confirmadas</h1></div><button class="logout" id="admin-logout">Sair ↗</button></div><div class="stats"><strong id="confirmation-count">0</strong><span>confirmações</span><i id="live-status">Conectando...</i></div><p class="note">Cada envio aparece aqui automaticamente. Os registros são permanentes e não podem ser apagados por este painel.</p><div id="guest-list" class="guest-list"><p class="empty">Carregando confirmações...</p></div><button class="btn soft full" data-go="invite">Voltar ao convite</button></section>
-</main><footer>FEITO COM <b>♡</b> PARA UM DIA ESPECIAL</footer>
-</div><script type="module" src="./app.js"></script>
-</body></html>
+  <div class="magic-transition-overlay" id="magic-transition" aria-hidden="true">
+    <div class="magic-transition-overlay__wash"></div>
+    <div class="magic-transition-overlay__sparkles">
+      <span>✧</span><span>✦</span><span>♡</span><span>✧</span><span>✦</span><span>♡</span><span>✧</span>
+    </div>
+    <div class="carriage-transition" id="carriage-transition">
+      <img src="./assets/animated/carroca.gif" alt="" aria-hidden="true">
+      <div class="carriage-trail">
+        <span>✧</span><span>✦</span><span>✧</span><span>♡</span><span>✦</span><span>✧</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar" aria-label="Acesso do anfitrião">
+      <button class="admin-access" id="admin-open" type="button" aria-label="Acesso do anfitrião" title="Área do anfitrião">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.1 4.1 0 1 0 0-8.2 4.1 4.1 0 0 0 0 8.2Z"/><path d="M4.5 20.2c.5-3.7 3.4-5.8 7.5-5.8s7 2.1 7.5 5.8"/></svg>
+      </button>
+    </header>
+
+    <main id="main-content">
+      <section class="page page-home is-active play-layers" id="page-home" data-page="home" aria-labelledby="home-title">
+        <div class="home-layout">
+          <p class="eyebrow"><span>✦</span> VOCÊ ESTÁ CONVIDADO <span>✦</span></p>
+          <div class="cover-art">
+            <div class="layered-art" role="img" aria-label="Convite da Hadassa Sophia montado com elementos individuais">
+              <img class="art-layer layer-background" data-layer="background" alt="" aria-hidden="true">
+              <img class="art-layer layer-bar" data-layer="barra-inferior" alt="" aria-hidden="true">
+              <img class="art-layer layer-text" data-layer="textos" alt="" aria-hidden="true">
+              <img class="art-layer layer-castle" data-layer="castelo" alt="" aria-hidden="true">
+              <img class="art-layer layer-carriage" data-layer="carrinho" alt="" aria-hidden="true">
+              <img class="art-layer layer-flowers-left" data-layer="flores-esquerda" alt="" aria-hidden="true">
+              <img class="art-layer layer-flowers-right" data-layer="flores-direita" alt="" aria-hidden="true">
+              <img class="art-layer layer-crown" data-layer="coroa" alt="" aria-hidden="true">
+              <img class="art-layer layer-bow" data-layer="laco" alt="" aria-hidden="true">
+            </div>
+          </div>
+          <p class="home-caption">Uma tarde mágica, cheia de carinho e alegria, espera por você.</p>
+          <button class="button button-primary open-invite" type="button" data-go="invite">
+            Abrir meu convite <span class="button-sparkle">✧</span>
+          </button>
+          <p class="home-footnote">Toque para descobrir todos os detalhes</p>
+        </div>
+      </section>
+
+      <section class="page" id="page-invite" data-page="invite" aria-labelledby="invite-title" hidden>
+        <div class="section-heading">
+          <span class="section-kicker">COM MUITO CARINHO</span>
+          <h2 id="invite-title">Você faz parte<br>desse dia especial</h2>
+          <span class="heading-flourish">✧ ───── ♡ ───── ✧</span>
+        </div>
+        <div class="invite-art-wrap">
+          <div class="layered-art" role="img" aria-label="Convite da Hadassa Sophia montado com elementos individuais">
+              <img class="art-layer layer-background" data-layer="background" alt="" aria-hidden="true">
+              <img class="art-layer layer-bar" data-layer="barra-inferior" alt="" aria-hidden="true">
+              <img class="art-layer layer-text" data-layer="textos" alt="" aria-hidden="true">
+              <img class="art-layer layer-castle" data-layer="castelo" alt="" aria-hidden="true">
+              <img class="art-layer layer-carriage" data-layer="carrinho" alt="" aria-hidden="true">
+              <img class="art-layer layer-flowers-left" data-layer="flores-esquerda" alt="" aria-hidden="true">
+              <img class="art-layer layer-flowers-right" data-layer="flores-direita" alt="" aria-hidden="true">
+              <img class="art-layer layer-crown" data-layer="coroa" alt="" aria-hidden="true">
+              <img class="art-layer layer-bow" data-layer="laco" alt="" aria-hidden="true">
+            </div>
+          <span class="art-sparkle art-sparkle-a">✦</span>
+          <span class="art-sparkle art-sparkle-b">✧</span>
+        </div>
+        <p class="invite-message">Prepare o coração para uma celebração cheia de encanto. Sua presença vai deixar esse momento ainda mais especial!</p>
+        <div class="action-stack">
+          <button class="button button-primary button-wide" type="button" data-go="rsvp">
+            <span class="button-icon">♡</span> Confirmar presença <span class="button-arrow">→</span>
+          </button>
+          <a class="button button-soft button-wide" href="https://www.google.com/maps/search/Las%20Vegas%20Eventos%20Coroado%20S%C3%A3o%20Lu%C3%ADs%20Maranh%C3%A3o%20/@-2.5526,-44.2696,17z?hl=pt-BR" target="_blank" rel="noopener noreferrer">
+            <span class="button-icon">⌖</span> Ver localização <span class="button-arrow">↗</span>
+          </a>
+          <button class="button button-outline button-wide" type="button" data-go="gifts">
+            <span class="button-icon">♧</span> Sugestão de presentes <span class="button-arrow">→</span>
+          </button>
+        </div>
+        <div class="page-footer"><img src="./assets/barra-inferior.webp" alt="" aria-hidden="true"><span>Com carinho, Hadassa Sophia</span></div>
+      </section>
+
+      <section class="page" id="page-rsvp" data-page="rsvp" aria-labelledby="rsvp-title" hidden>
+        <button class="back-button" type="button" data-go="invite"><span>←</span> Voltar ao convite</button>
+        <div class="subpage-art"><img src="./assets/animated/laco.gif" alt="Laço rosa com coração dourado animado"></div>
+        <div class="form-card">
+          <span class="section-kicker">VAI SER UMA ALEGRIA!</span>
+          <h2 id="rsvp-title">Confirme sua presença</h2>
+          <p class="form-intro">Estamos preparando tudo com muito carinho. Conte para nós quem estará presente.</p>
+          <form id="rsvp-form" novalidate>
+            <label class="field-label" for="guest-names">Nome(s):</label>
+            <input class="text-field" id="guest-names" name="names" type="text" maxlength="200" autocomplete="name" placeholder="Digite seu nome ou os nomes" required>
+            <div class="fixed-confirmation"><span class="fixed-check">✓</span><span>Confirmo minha presença</span><span class="fixed-lock" aria-label="Texto fixo">✧</span></div>
+            <input class="honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="form-note">Ao enviar, sua confirmação será registrada para a organização da festa.</p>
+            <button class="button button-primary button-wide send-button" type="submit" id="rsvp-submit">
+              Enviar confirmação <span class="button-sparkle">✧</span>
+            </button>
+            <p class="form-feedback" id="rsvp-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        <div class="tiny-flourish">✧ ♡ ✧</div>
+      </section>
+
+      <section class="page" id="page-thanks" data-page="thanks" aria-labelledby="thanks-title" hidden>
+        <div class="thanks-layout">
+          <img class="thanks-bow float-gentle" src="./assets/animated/laco.gif" alt="Laço rosa animado">
+          <span class="section-kicker">CONFIRMAÇÃO RECEBIDA</span>
+          <h2 id="thanks-title">Que alegria!</h2>
+          <p class="thanks-copy">Sua presença foi confirmada e registrada com carinho. Mal podemos esperar para viver esse momento com você!</p>
+          <div class="thanks-seal">♡</div>
+          <button class="button button-primary button-wide" type="button" data-go="invite">Voltar ao convite <span class="button-arrow">→</span></button>
+        </div>
+      </section>
+
+      <section class="page" id="page-gifts" data-page="gifts" aria-labelledby="gifts-title" hidden>
+        <button class="back-button" type="button" data-go="invite"><span>←</span> Voltar ao convite</button>
+        <div class="gift-heading-art"><img src="./assets/coroa.webp" alt="Coroa dourada"></div>
+        <div class="gift-card">
+          <span class="section-kicker">UM CARINHO PARA A PRINCESA</span>
+          <h2 id="gifts-title">Sugestões de presentes</h2>
+          <p class="gift-intro">Se desejar presentear a Hadassa, estas são algumas sugestões:</p>
+          <ul class="gift-list">
+            <li><span class="gift-icon">♡</span><span><strong>Tamanho de roupa</strong><small>3 anos</small></span><span class="gift-number">03</span></li>
+            <li><span class="gift-icon">✧</span><span><strong>Sapato</strong><small>Número 21</small></span><span class="gift-number">21</span></li>
+            <li><span class="gift-icon">♧</span><span><strong>Brinquedos</strong><small>Educativos</small></span><span class="gift-number">♡</span></li>
+          </ul>
+          <p class="gift-thanks">O mais importante é ter você com a gente!</p>
+          <button class="button button-primary button-wide" type="button" data-go="invite">Voltar ao convite <span class="button-arrow">→</span></button>
+        </div>
+        <div class="tiny-flourish">✧ ─ ♡ ─ ✧</div>
+      </section>
+
+      <section class="page" id="page-admin-login" data-page="admin-login" aria-labelledby="admin-login-title" hidden>
+        <button class="back-button" type="button" data-go="invite"><span>←</span> Voltar ao convite</button>
+        <div class="admin-login-card">
+          <div class="admin-avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.1 4.1 0 1 0 0-8.2 4.1 4.1 0 0 0 0 8.2Z"/><path d="M4.5 20.2c.5-3.7 3.4-5.8 7.5-5.8s7 2.1 7.5 5.8"/></svg></div>
+          <span class="section-kicker">ÁREA RESTRITA</span>
+          <h2 id="admin-login-title">Acesso do anfitrião</h2>
+          <p class="form-intro">Entre com o usuário e a senha do anfitrião para visualizar as confirmações.</p>
+          <form id="admin-form" novalidate>
+            <label class="field-label" for="admin-user">Usuário</label>
+            <input class="text-field" id="admin-user" name="username" type="text" autocomplete="username" placeholder="EstherHadassa" required>
+            <label class="field-label second-label" for="admin-password">Senha</label>
+            <input class="text-field" id="admin-password" name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+            <button class="button button-primary button-wide admin-submit" type="submit" id="admin-submit">Entrar <span class="button-arrow">→</span></button>
+            <p class="form-feedback" id="admin-feedback" role="status" aria-live="polite"></p>
+          </form>
+          <p class="privacy-note"><span>♧</span> Acesso simplificado do anfitrião.</p>
+        </div>
+      </section>
+
+      <section class="page" id="page-admin" data-page="admin" aria-labelledby="admin-title" hidden>
+        <div class="admin-panel-heading">
+          <div>
+            <span class="section-kicker">PAINEL PRIVADO</span>
+            <h2 id="admin-title">Presenças confirmadas</h2>
+          </div>
+          <button class="logout-button" id="admin-logout" type="button">Sair ↗</button>
+        </div>
+        <div class="admin-stats">
+          <div class="stat-card"><span class="stat-number" id="confirmation-count">0</span><span class="stat-label">confirmações</span></div>
+          <div class="live-indicator"><span class="live-dot"></span><span id="live-status">Conectando...</span></div>
+        </div>
+        <p class="admin-explainer">Cada envio aparece aqui automaticamente. Os registros são permanentes e não podem ser apagados por este painel.</p>
+        <div class="guest-list" id="guest-list" aria-live="polite">
+          <div class="empty-state"><span>♡</span><p>Carregando confirmações...</p></div>
+        </div>
+        <button class="button button-soft button-wide admin-back" type="button" data-go="invite">Voltar ao convite</button>
+      </section>
+    </main>
+
+    <footer class="site-footer" aria-hidden="true">FEITO COM <span>♡</span> PARA UM DIA ESPECIAL</footer>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
